@@ -17,7 +17,7 @@ the "TinyGS Personal Bot" (It usually sends a welcome message to new members). S
 MQTT credentials.  
 
 * **I'm new and I want to get in, what hardware should I buy?**
-First choose the satellites that you want to receive. We recommend 433Mhz since there are more satellites. Also, some satellites like V-R3x only work in 915Mhz band and we expect more in the future. However, recently all 915 satellites become inactive, so it's unlily to receive them in the near future.
+First choose the satellites that you want to receive. We recommend 433Mhz since there are more satellites. Also, some satellites like V-R3x only work in 915Mhz band and we expect more in the future. However, recently all 915 satellites become inactive, so it's unlikely to receive them in late 2021.
 
 * **I have a LoRa Board with frequency 433, 868 or 915 MHz can I use it in a different band?**
 Other frequencies wont make the firmware fail but you will probably not be able to receive anything from the satellite, due the matching RF circuits.
@@ -36,11 +36,14 @@ The OLEd display changes depending on the hour: during the day is white and duri
 protects the OLED by changing the lit pixels from time to time, otherwise some pixels may burn out sooner. Disabling this feature is not recomended as it will increase the wearout of your display but you can disable it using the advanced parameters setting `dnOled` to true. Example: `{"dnOled":true}`
 
 * **What does CRC error mean and why doesn't it appear as a received packet**
-The Cyclic Redundancy Check (CRC) verifies the integrity of the received packet. Some packets with CRC errors are expected. The LoRa demodulation can find packets despite a lot of noise. Some false positive results are expected and in some receiver configuration we may receive a lot. The CRC check is a filter for these packets, but they are not necessarily an indicator of bad hardware.
-
-* **Why can't I access to the MQTT server as I did before?**
-Check the [Programmatic API](https://github.com/G4lile0/tinyGS/wiki/Programmatic-API) for a more in depth explanation.
+The Cyclic Redundancy Check (CRC) verifies the integrity of the received packet. A Packet with CRC error is a packet that arrived with wring bytes. Due to de nature of the codification and restrictions from the hardware it's not possible to get decode the payload when there is a CRC error. However, even when a station has not received any data, TinyGS can link CRC errors to real packets received by nearby stations based on reception parameters and time of reception.
 
 
+* **I have a 868/915 LoRa board but it is listening to Norby**
+Currently, your hardware will always be listening in one frequency. Norby was set as the default satellite because currently it is the most reliable one so your board will listen to it by default before the network commands otherwise, but don't worry, with the default configuration, autotune will set your board to listen to the nearest satellite. You can change your autotune settings login in on your station console in tinygs.com
 
+* **How do I login on tinyGS to command my station?**
+You have to ask the @tinygs_personal_bot on telegram for a passwordless login link using the command `/weblogin` after using that link your device will be logged in until you log out. You can use that link in any device: computer, phone or tablet. Check the [Radio Tuning Guide](https://github.com/G4lile0/tinyGS/wiki/Radio-Tuning-Guide) for more details.
 
+* **I have autotune on but my board is not changing satellite**
+Autotune changes your radio configuration about 5/10 minutes before a satellite is rising above the horizon in your station location. If there is no satellite overhead, it will not change until a compatible satellite is in reach. 99% of the stations use autotune to receive all possible satellites automatically. In case 2 satellites are in reach, the autotune will set every station to listen to the nearest satellite, that way we maximize the possibility to get packets.
