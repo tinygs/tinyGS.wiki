@@ -17,7 +17,7 @@ the "TinyGS Personal Bot" (It usually sends a welcome message to new members). S
 MQTT credentials.  
 
 * **I'm new and I want to get in, what hardware should I buy?**
-First choose the satellites that you want to receive. We recommend 433Mhz since there are more satellites. Also, some satellites like V-R3x only work in 915Mhz band and we expect more in the future. However, recently all 915 satellites become inactive, so it's unlikely to receive them in late 2021.
+First choose the satellites that you want to receive. We recommend 433Mhz since there are more satellites. Also, some satellites like V-R3x only work in 915Mhz band and we expect more in the future. However, recently all 915 satellites become inactive, so it's unlikely to receive 868/915 satellites until late 2021.
 
 * **I have a LoRa Board with frequency 433, 868 or 915 MHz can I use it in a different band?**
 Other frequencies wont make the firmware fail but you will probably not be able to receive anything from the satellite, due the matching RF circuits.
