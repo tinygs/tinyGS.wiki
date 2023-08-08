@@ -7,7 +7,7 @@ All the API endpoints share the same authentication through a Bearer Token that 
 
 Although public endpoints will answer wothout athentication, the number of allowed querys is higher for authenticated users, so we recomend using always authentication.
 
-## Endpoitns
+## Endpoints
 
 Each endpoint gives access to a different resource of the TinyGS system. Along with each endpoint url we provide the allowed methods. The base url for the API is ` --`.
 
